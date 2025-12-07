@@ -18,7 +18,9 @@ export class ProjectsRmqController extends RmqBaseController {
 
   @MessagePattern(PROJECTS_PATTERNS.CREATE)
   async create(@Payload() dto: CreateProjectDto, @Ctx() context: RmqContext) {
+    console.log({ ...dto });
     const result = await this.projectsService.create(dto);
+    console.log('Added a project' + JSON.stringify(result));
 
     this.acknowledgeMessage(context);
 

@@ -42,6 +42,7 @@ export class ProjectsService {
     const entity = await this.projectsRepository.preload({
       id,
       ...rest,
+      status: rest.status ?? ProjectStatus.Pending,
     });
 
     if (!entity) {

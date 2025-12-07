@@ -34,5 +34,14 @@ export class Project {
 
   @Index()
   @Column({ type: 'uuid', nullable: true })
-  militaryUnitId: string;
+  militaryUnitId: string | null;
+
+  @Column({ type: 'timestamp', nullable: true })
+  startedAt: Date | null;
+
+  @Column({ type: 'numeric', default: 0 })
+  currentGoal: number;
+
+  @Column({ type: 'numeric', default: 0 })
+  overallGoal: number;
 }
