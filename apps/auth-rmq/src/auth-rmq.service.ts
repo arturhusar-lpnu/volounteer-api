@@ -30,7 +30,7 @@ export class AuthService {
   private readonly SALT_ROUNDS = 10;
 
   constructor(
-    @Inject(RMQ_SERVICES.AUTH)
+    @Inject(RMQ_SERVICES.USERS)
     private readonly usersClient: ClientProxy,
     private readonly jwtService: JwtService,
   ) {}

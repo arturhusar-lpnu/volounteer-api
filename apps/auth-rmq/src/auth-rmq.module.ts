@@ -5,7 +5,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { RMQ_QUEUES, RMQ_SERVICES, RmqModule, RmqService } from '@app/common';
 import { PassportModule } from '@nestjs/passport';
 import { JwtModule } from '@nestjs/jwt';
-import { JwtStrategy } from 'apps/auth/src/strategies/jwt.strategy';
+import { JwtStrategy } from 'apps/auth-rmq/src/strategies/jwt.strategy';
 
 @Module({
   imports: [
