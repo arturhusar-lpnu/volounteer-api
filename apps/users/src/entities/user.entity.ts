@@ -1,4 +1,3 @@
-import { USER_ROLES } from '@app/common/constants/enums';
 import {
   Entity,
   PrimaryGeneratedColumn,
@@ -41,5 +40,5 @@ export class User {
       referencedColumnName: 'id',
     },
   })
-  roles: USER_ROLES[];
+  roles: Role[];
 }

@@ -23,7 +23,7 @@ export class ProjectsController {
   ) {}
 
   @Post()
-  // @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard)
   create(@Body() dto: CreateProjectDto) {
     return firstValueFrom(
       this.projectsClient

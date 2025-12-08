@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-call */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-import { Controller } from '@nestjs/common';
+import { Controller, Logger } from '@nestjs/common';
 import { UsersService } from './users-rmq.service';
 import { USER_PATTERNS } from '@app/common/patterns/users';
 import {
@@ -14,6 +14,7 @@ import { CreateUserDto, UpdateUserDto, UserDto } from '@app/common/dto/users';
 
 @Controller()
 export class UsersRmqController {
+  private readonly logger = new Logger(UsersRmqController.name);
   constructor(private readonly usersService: UsersService) {}
 
   @MessagePattern(USER_PATTERNS.CREATE)
@@ -40,11 +41,20 @@ export class UsersRmqController {
   }
 
   @MessagePattern(USER_PATTERNS.FIND_BY_EMAIL)
-  async findByEmail(@Payload() email: string, @Ctx() context: RmqContext) {
-    const result: UserDto = await this.usersService.findByEmail(email);
+  async findByEmail(
+    @Payload('email') email: string,
+    @Ctx() context: RmqContext,
+  ) {
+    this.logger.log(`Searching for user ${email}`);
+    const result = await this.usersService.findByEmail(email);
+    this.logger.log(`Found ${JSON.stringify(result)}`);
 
+    const userDto: UserDto = {
+      ...result,
+      roles: result.roles.map((r) => r.name),
+    };
     this.acknowledgeMessage(context);
-    return result;
+    return userDto;
   }
 
   @MessagePattern(USER_PATTERNS.UPDATE)

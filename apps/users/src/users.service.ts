@@ -28,7 +28,9 @@ export class UsersService {
 
   async create(createUserDto: CreateUserDto): Promise<UserDto> {
     const newUser = this.userRepository.create(createUserDto);
-    return await this.userRepository.save(newUser);
+    const res = await this.userRepository.save(newUser);
+
+    return { ...res, roles: res.roles.map((r) => r.name) };
   }
 
   async findAll(): Promise<User[]> {

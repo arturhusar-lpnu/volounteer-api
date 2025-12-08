@@ -146,17 +146,14 @@ export class AuthService {
       sub: user.id,
       email: user.email,
       name: user.name,
+      roles: [...user.roles.map((r) => r.name)],
     };
 
     const access_token = this.jwtService.sign(payload);
 
     return {
       access_token,
-      user: {
-        id: user.id,
-        email: user.email,
-        name: user.name,
-      },
+      // user: { id: payload.sub, ...payload },
     };
   }
 }

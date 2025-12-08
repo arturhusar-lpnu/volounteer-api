@@ -140,22 +140,18 @@ export class AuthService {
     }
   }
 
-  private generateAuthResponse(user: any): AuthResponseDto {
+  private generateAuthResponse(user: User): AuthResponseDto {
     const payload: JwtPayload = {
       sub: user.id,
       email: user.email,
       name: user.name,
+      roles: [...user.roles.map((r) => r.name)],
     };
 
     const access_token = this.jwtService.sign(payload);
 
     return {
       access_token,
-      user: {
-        id: user.id,
-        email: user.email,
-        name: user.name,
-      },
     };
   }
 }
