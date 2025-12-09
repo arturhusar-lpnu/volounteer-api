@@ -23,6 +23,7 @@ import { PaymentLinks, Project } from './entities';
         password: config.get('PROJECTS_DB_PASSWORD'),
         database: config.get('PROJECTS_DB_NAME'),
         autoLoadEntities: true,
+        synchronize: true,
         // entities: [Project],
       }),
     }),

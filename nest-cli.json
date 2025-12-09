@@ -1,14 +1,12 @@
 {
   "$schema": "https://json.schemastore.org/nest-cli",
   "collection": "@nestjs/schematics",
-  "sourceRoot": "apps/volounteer-api/src",
+  "sourceRoot": "",
   "compilerOptions": {
-    "deleteOutDir": true,
-    "webpack": true,
-    "tsConfigPath": "apps/volounteer-api/tsconfig.app.json"
+    "deleteOutDir": true
   },
   "monorepo": true,
-  "root": "apps/api-gateway",
+  "root": "",
   "projects": {
     "api-gateway": {
       "type": "application",

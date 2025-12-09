@@ -17,4 +17,6 @@ RUN npm ci --only=production
 
 COPY --from=builder /app/dist ./dist
 
+ENV NODE_OPTIONS="--require ./dist/common/tracing.js"
+
 CMD ["node", "dist/apps/auth/main"]

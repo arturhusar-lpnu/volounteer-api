@@ -21,6 +21,7 @@ import { Role, User } from './entities';
         password: config.get('USERS_DB_PASSWORD'),
         database: config.get('USERS_DB_NAME'),
         autoLoadEntities: true,
+        synchronize: true,
         // entities: [User, Role],
       }),
     }),

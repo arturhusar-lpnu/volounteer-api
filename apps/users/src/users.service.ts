@@ -6,6 +6,8 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { User } from './entities/user.entity';
+import { Role } from './entities/role.entity';
+import { USER_ROLES } from '@app/common/constants/enums';
 import {
   CreateUserDto,
   UserDto,
@@ -18,6 +20,8 @@ export class UsersService {
   constructor(
     @InjectRepository(User)
     private readonly userRepository: Repository<User>,
+    @InjectRepository(Role)
+    private readonly roleRepository: Repository<Role>,
   ) {}
 
   async findOne(id: string): Promise<User> {
@@ -30,11 +34,24 @@ export class UsersService {
     const newUser = this.userRepository.create(createUserDto);
     const res = await this.userRepository.save(newUser);
 
-    return { ...res, roles: res.roles.map((r) => r.name) };
+    // Assign default GUEST role if not present
+    let guestRole = await this.roleRepository.findOne({
+      where: { name: USER_ROLES.GUEST },
+    });
+
+    if (!guestRole) {
+      guestRole = this.roleRepository.create({ name: USER_ROLES.GUEST });
+      guestRole = await this.roleRepository.save(guestRole);
+    }
+
+    res.roles = [guestRole];
+    await this.userRepository.save(res);
+
+    return { ...res, roles: res.roles.map((role) => role.name) };
   }
 
   async findAll(): Promise<User[]> {
-    return await this.userRepository.find();
+    return await this.userRepository.find({ relations: ['roles'] });
   }
 
   async findByEmail(email: string): Promise<User> {

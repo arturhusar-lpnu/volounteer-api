@@ -2,6 +2,8 @@ import { CreateUserDto } from '@app/common/dto/users';
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { User } from 'apps/users/src/entities';
+import { Role } from 'apps/users/src/entities';
+import { USER_ROLES } from '@app/common/constants/enums';
 import { Repository } from 'typeorm';
 
 @Injectable()
@@ -10,11 +12,29 @@ export class UsersService {
 
   constructor(
     @InjectRepository(User) private usersRepository: Repository<User>,
+    @InjectRepository(Role) private roleRepository: Repository<Role>,
   ) {}
 
   async create(dto: CreateUserDto): Promise<User> {
     const user = this.usersRepository.create(dto);
-    return this.usersRepository.save(user);
+    const res = await this.usersRepository.save(user);
+
+    // Assign default GUEST role if not present
+    let guestRole = await this.roleRepository.findOne({
+      where: { name: USER_ROLES.GUEST },
+    });
+
+    if (!guestRole) {
+      guestRole = this.roleRepository.create({ name: USER_ROLES.GUEST });
+      guestRole = await this.roleRepository.save(guestRole);
+    }
+
+    res.roles = [guestRole];
+    await this.usersRepository.save(res);
+
+    return {
+      ...res,
+    };
   }
 
   async findAll(): Promise<User[]> {

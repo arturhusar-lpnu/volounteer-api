@@ -17,7 +17,7 @@ export class ProjectsService {
 
   async create(dto: CreateProjectDto): Promise<ProjectDto> {
     const project = this.projectsRepository.create({
-      name: dto.name,
+      ...dto,
       status: ProjectStatus.Created,
       active: true,
     });

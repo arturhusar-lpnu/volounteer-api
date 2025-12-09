@@ -1,0 +1,14 @@
+# node_modules
+# dist
+# .git
+# .gitignore
+# Dockerfile
+# docker-compose.yml
+# docker-compose-rmq.yml
+# *.log
+# *.md
+# .eslintrc*
+# .vscode
+# coverage
+# .env
+# tmp
